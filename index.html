@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Our Story</title>
+
+    <link type="text/css" rel="stylesheet" href="./index_files/default.css">
+    <script type="text/javascript" src="./index_files/jquery.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-parser.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-jit.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-builderbase.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-async.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-async-powerpack.min.js"></script>
+    <script type="text/javascript" src="./index_files/functions.js" charset="utf-8"></script>
+    <script type="text/javascript" src="./index_files/love.js" charset="utf-8"></script>
+    <script type="text/javascript" src="./config.js"></script>
+    <style type="text/css">
+        <!--
+        .STYLE1 {
+            color: #666666
+        }
+
+        -->
+    </style>
+</head>
+<body>
+
+<img src="https://ajlovechina.github.io/loveBalloon/static/music.png" style="position: fixed;z-index: 10001;top:10px;right:10px;" onclick="let m = document.querySelector('.song-audio-autoplay'); if (m.paused ) {m.play(); this.className = 'rotateImages'} else {m.pause(); this.className = ''}">
+<audio class="song-audio-autoplay" controls loop autoplay muted style="display: none;visibility: hidden">
+    <source src="./index_files/music.mp3" type="audio/mp3"/>
+</audio>
+<style type="text/css">
+    .rotateImages{
+        -webkit-animation:myRotate 10s linear infinite;
+        animation:myRotate 10s linear infinite;
+    }
+    @-webkit-keyframes myRotate{
+        0%{ -webkit-transform: rotate(0deg);}
+        50%{ -webkit-transform: rotate(180deg);}
+        100%{ -webkit-transform: rotate(360deg);}
+    }
+    @keyframes myRotate{
+        0%{ -webkit-transform: rotate(0deg);}
+        50%{ -webkit-transform: rotate(180deg);}
+        100%{ -webkit-transform: rotate(360deg);}
+    }
+</style>
+
+<div id="main">
+    <div id="error">This page uses HTML5 and your browser cannot display it properly. Please use <a
+            href="https://www.google.com/chrome/">Google Chrome</a> or <a
+            href="https://www.mozilla.org/firefox/new/">Mozilla Firefox</a>, or update to the latest version of your browser.
+    </div>
+    <div id="wrap">
+        <div id="stage">
+            <div id="stage-right">
+                <canvas id="canvas" width="1100" height="680"></canvas>
+                <img id="base-image" src="./index_files/image.png" alt="Base" />
+                <div id="clock-box">
+                    <span id="clock-box-inside-text"></span>
+                    <div id="clock"></div>
+                </div>
+                <div id="text">
+                    <div id="code"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    $('#code').html(config.lines.map(item => {
+        return `<span class="say">${item}</span><br>
+						<span class="say"> </span><br>`
+    }).reduce((a, b) => {
+        return a + b;
+    }))
+    $("#clock-box-inside-text").html("Nani and Munni togetherness ,")
+    // Try autoplay immediately and on first gesture
+    window.addEventListener('load', function(){
+        const audio = document.querySelector('.song-audio-autoplay');
+        const img = document.querySelector('img[src*="music.png"]');
+        const tryPlay = () => audio.play().then(()=>{audio.muted=false; img.className='rotateImages';}).catch(()=>{});
+        // immediate attempt
+        tryPlay();
+        // fallback gesture
+        document.body.addEventListener('touchstart', tryPlay, {once:true});
+        document.body.addEventListener('click', tryPlay, {once:true});
+        // extra fallback after short delay
+        setTimeout(tryPlay, 300);
+    });
+</script>
+
+<script>
+    (function () {
+        var canvas = $('#canvas');
+
+        if (!canvas[0].getContext) {
+            $("#error").show();
+            return false;
+        }
+
+        var width = 1100;
+        var height = 680;
+
+        canvas.attr("width", width);
+        canvas.attr("height", height);
+
+        // Compute growth: +1% size per full year since start date
+        var yearsElapsed = Math.floor((+new Date() - +new Date(config.date)) / (365 * 24 * 60 * 60 * 1000));
+        var growthScale = 1 + 0.01 * Math.max(0, yearsElapsed);
+
+        var opts = {
+            seed: {
+                x: width / 2 - 20,
+                color: "rgb(255, 64, 96)",
+                scale: 3.6 * growthScale
+            },
+            branch: [
+                [535, 680, 570, 250, 500, 200, 36, 120, [
+                    [540, 500, 455, 417, 340, 400, 15, 120, [
+                        [450, 435, 434, 430, 394, 395, 3, 50]
+                    ]],
+                    [550, 445, 600, 356, 680, 345, 14, 120, [
+                        [578, 400, 648, 409, 661, 426, 4, 90]
+                    ]],
+                    [539, 281, 537, 248, 534, 217, 9, 80],
+                    [546, 397, 413, 247, 328, 244, 11, 100, [
+                        [427, 286, 383, 253, 371, 205, 3, 60],
+                        [498, 345, 435, 315, 395, 330, 5, 80]
+                    ]],
+                    [546, 357, 608, 252, 678, 221, 14, 160, [
+                        [590, 293, 646, 277, 648, 271, 3, 100]
+                    ]]
+                ]],
+                [565, 680, 610, 300, 560, 220, 40, 150, [
+                    [600, 500, 650, 420, 720, 380, 10, 120, [
+                        [700, 420, 740, 410, 760, 430, 3, 80]
+                    ]],
+                    [560, 360, 520, 300, 480, 260, 6, 90]
+                ]],
+                [505, 680, 470, 320, 440, 260, 38, 150, [
+                    [470, 420, 430, 360, 390, 340, 10, 120]
+                ]]
+            ],
+            bloom: {
+                num: 700,
+                width: width,
+                height: height,
+            },
+            footer: {
+                width: width + 100,
+                height: 5,
+                speed: 14,
+            }
+        }
+
+        var tree = new Tree(canvas[0], width, height, opts);
+        var seed = tree.seed;
+        var foot = tree.footer;
+        var hold = 1;
+
+        function getCanvasCoords(e){
+            var rect = canvas[0].getBoundingClientRect();
+            var scaleX = canvas[0].width / rect.width;
+            var scaleY = canvas[0].height / rect.height;
+            var x = (e.clientX - rect.left) * scaleX;
+            var y = (e.clientY - rect.top) * scaleY;
+            return {x:x, y:y};
+        }
+
+        canvas.click(function (e) {
+            var p = getCanvasCoords(e), x = p.x, y = p.y;
+            if (seed.hover(x, y)) {
+                hold = 0;
+                seed.showText = false;
+                canvas.unbind("click");
+                canvas.unbind("mousemove");
+                canvas.removeClass('hand');
+            }
+        }).mousemove(function (e) {
+            var p = getCanvasCoords(e), x = p.x, y = p.y;
+            canvas.toggleClass('hand', seed.hover(x, y));
+        });
+
+        var seedAnimate = eval(Jscex.compile("async", function () {
+            seed.draw();
+            while (hold) {
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canScale()) {
+                seed.scale(0.95);
+                $await(Jscex.Async.sleep(10));
+            }
+            while (seed.canMove()) {
+                seed.move(0, 2);
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+        }));
+
+        var growAnimate = eval(Jscex.compile("async", function () {
+            do {
+                tree.grow();
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canGrow());
+        }));
+
+        var flowAnimate = eval(Jscex.compile("async", function () {
+            do {
+                tree.flower(2);
+                $await(Jscex.Async.sleep(10));
+            } while (tree.canFlower());
+        }));
+
+        var moveAnimate = eval(Jscex.compile("async", function () {
+            tree.snapshot("p1", 240, 0, 610, 680);
+            while (tree.move("p1", 500, 0)) {
+                foot.draw();
+                $await(Jscex.Async.sleep(10));
+            }
+            foot.draw();
+            tree.snapshot("p2", 500, 0, 610, 680);
+
+            // Keep background constant; remove previous workaround that changed backgrounds
+        }));
+
+        var jumpAnimate = eval(Jscex.compile("async", function () {
+            var ctx = tree.ctx;
+            while (true) {
+                tree.ctx.clearRect(0, 0, width, height);
+                tree.draw("p2");
+                tree.jump();
+                foot.draw();
+                $await(Jscex.Async.sleep(25));
+            }
+        }));
+
+        var textAnimate = eval(Jscex.compile("async", function () {
+            var together = new Date(config.date);
+
+            // Show image when poem starts
+            document.getElementById('base-image').style.display = 'block';
+            $("#code").show().typewriter();
+            $("#clock-box").fadeIn(500);
+            while (true) {
+                timeElapse(together);
+                $await(Jscex.Async.sleep(1000));
+            }
+        }));
+
+        var runAsync = eval(Jscex.compile("async", function () {
+            $await(seedAnimate());
+            $await(growAnimate());
+            $await(flowAnimate());
+            $await(moveAnimate());
+
+            textAnimate().start();
+
+            $await(jumpAnimate());
+        }));
+
+        runAsync().start();
+    })();
+</script>
+
+<img id="base-image" src="./index_files/image.png" alt="Base" />
+</body>
+</html>
